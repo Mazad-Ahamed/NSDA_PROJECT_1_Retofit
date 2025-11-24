@@ -12,17 +12,19 @@ class ProductViewModel : ViewModel() {
     val products: LiveData<List<productmodel>> get() = _products
 
     init {
-        viewModelScope.launch {
+
             fetchProducts()
-        }
+
     }
 
-    private suspend fun fetchProducts() {
-        try {
-            val response =apiService.getproductdata()
-            _products.postValue(response)
-        } catch (e: Exception) {
-            // Handle error appropriately
-        }
-    }
+   fun fetchProducts() {
+       viewModelScope.launch {
+           try {
+               val response = apiService.getproductdata()
+               _products.postValue(response)
+           } catch (e: Exception) {
+               // Handle error appropriately
+           }
+       }
+   }
 }

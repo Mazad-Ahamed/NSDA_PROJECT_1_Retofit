@@ -30,10 +30,7 @@ class MainActivity : AppCompatActivity() {
         binding.recyclerview.adapter = productAdapter
 
         // Setup refresh button
-        binding.retrybtn.setOnClickListener {
-            startActivity(Intent(this, MainActivity::class.java))
-            finish()
-        }
+        binding.retrybtn.setOnClickListener {productViewModel.fetchProducts()}
 
         // Observe LiveData
         productViewModel.products.observe(this) { products ->
